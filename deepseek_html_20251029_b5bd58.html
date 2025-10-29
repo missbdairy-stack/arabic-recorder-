@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مسجل الكلمات العربية</title>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>مسجل الكلمات العربية</h1>
+            <p>سجل نطق الكلمات العربية بالترتيب</p>
+        </header>
+        
+        <div class="instructions">
+            <h2>التعليمات</h2>
+            <ol>
+                <li>سوف تظهر لك الكلمات بالترتيب واحدًا تلو الآخر</li>
+                <li>انقر على زر التسجيل ونطق الكلمة بوضوح</li>
+                <li>استمع إلى التسجيل واحفظه إذا كان جيدًا</li>
+                <li>انتقل إلى الكلمة التالية</li>
+                <li>عند الانتهاء، أدخل اسمك وانقر على إنشاء حزمة التحميل</li>
+                <li>سيتم إنشاء ملف ZIP يحتوي على جميع تسجيلاتك</li>
+                <li>أرسل ملف ZIP كملف مرفق إلى: <strong>bayananadafa@gmail.com</strong></li>
+            </ol>
+        </div>
+        
+        <div class="progress-container">
+            <div class="progress-text" id="progressText">الكلمة 1 من 23: صباح الخير</div>
+            <div class="progress-bar">
+                <div class="progress" id="progressBar"></div>
+            </div>
+        </div>
+        
+        <div class="recorder-section">
+            <div class="current-word-container">
+                <div class="word-number" id="wordNumber">الكلمة 1 من 23</div>
+                <div class="current-word" id="currentWord">صباح الخير</div>
+                <div class="transliteration" id="transliteration">Sabah al-khair</div>
+            </div>
+            
+            <button id="recordButton" class="record-btn">
+                <span id="recordIcon">🎤</span>
+            </button>
+            
+            <div id="timer" class="timer">00:00</div>
+            
+            <audio id="audioPlayback" controls style="display: none;"></audio>
+            
+            <div class="audio-controls">
+                <button id="saveButton" class="save-btn" disabled>حفظ التسجيل</button>
+                <button id="resetButton" class="reset-btn" disabled>إعادة التسجيل</button>
+                <button id="nextButton" class="next-btn" disabled>الكلمة التالية</button>
+            </div>
+            
+            <div id="status" class="status info">
+                انقر على زر التسجيل لتسجيل الكلمة الحالية
+            </div>
+        </div>
+        
+        <div class="submit-section">
+            <div id="emailForm" class="email-form" style="display: none;">
+                <h3>أدخل معلوماتك لإنشاء حزمة التسجيلات</h3>
+                <div class="form-group">
+                    <label for="userName">اسمك:</label>
+                    <input type="text" id="userName" placeholder="أدخل اسمك هنا">
+                </div>
+                <div class="form-group">
+                    <label for="userEmail">بريدك الإلكتروني (اختياري):</label>
+                    <input type="email" id="userEmail" placeholder="أدخل بريدك الإلكتروني">
+                </div>
+                <button id="submitButton" class="submit-btn">
+                    <span id="submitText">إنشاء حزمة التحميل (ZIP)</span>
+                    <span id="submitLoading" class="loading" style="display: none;"></span>
+                </button>
+                <p style="margin-top: 15px; font-size: 0.9rem; color: #666;">
+                    سيتم إنشاء ملف ZIP يحتوي على جميع تسجيلاتك<br>
+                    يرجى إرسال هذا الملف إلى: <strong>bayananadafa@gmail.com</strong>
+                </p>
+            </div>
+        </div>
+
+        <div id="completionSection" class="completion-section">
+            <h2>🎉 تم الإنشاء بنجاح!</h2>
+            <p>تم إنشاء ملف ZIP يحتوي على جميع تسجيلاتك</p>
+            <p>يرجى إرسال ملف ZIP كملف مرفق إلى:</p>
+            <p style="font-size: 1.2em; margin: 10px 0;"><strong>bayananadafa@gmail.com</strong></p>
+            
+            <button id="downloadAgainBtn" class="download-btn">تحميل الملف مرة أخرى</button>
+            
+            <div style="margin-top: 20px; padding: 15px; background: rgba(255,255,255,0.2); border-radius: 10px;">
+                <h3>📧 تعليمات الإرسال:</h3>
+                <ol style="text-align: right; margin-right: 20px;">
+                    <li>افتح بريدك الإلكتروني</li>
+                    <li>أنشئ رسالة جديدة إلى: bayananadafa@gmail.com</li>
+                    <li>أرفق ملف ZIP الذي تم تحميله</li>
+                    <li>اكتب في الموضوع: "تسجيلات عربية - <span id="userNameDisplay"></span>"</li>
+                    <li>أرسل الرسالة</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <p>لن يتم تخزين تسجيلاتك على أي خادم - جميع التسجيلات محفوظة على جهازك</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
